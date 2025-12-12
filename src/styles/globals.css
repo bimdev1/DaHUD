@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    /* Glass Defaults */
+    --glass-blur: 20px;
+
+    /* State: GREEN */
+    --state-green-bg: rgba(20, 83, 45, 0.4);
+    /* Darker green background */
+    --state-green-border: rgba(34, 197, 94, 0.5);
+    --state-green-accent: #22c55e;
+    --state-green-text: #ffffff;
+
+    /* State: YELLOW */
+    --state-yellow-bg: rgba(161, 98, 7, 0.4);
+    /* Darker yellow/brown */
+    --state-yellow-border: rgba(234, 179, 8, 0.5);
+    --state-yellow-accent: #eab308;
+    --state-yellow-text: #ffffff;
+
+    /* State: ORANGE */
+    --state-orange-bg: rgba(124, 45, 18, 0.5);
+    /* Darker orange */
+    --state-orange-border: rgba(249, 115, 22, 0.6);
+    --state-orange-accent: #f97316;
+    --state-orange-text: #ffffff;
+
+    /* State: RED */
+    --state-red-bg: rgba(127, 29, 29, 0.6);
+    /* Darker red */
+    --state-red-border: rgba(239, 68, 68, 0.6);
+    --state-red-accent: #ef4444;
+    --state-red-text: #ffffff;
+
+    /* State: BLACK */
+    --state-black-bg: rgba(0, 0, 0, 0.85);
+    --state-black-border: rgba(75, 85, 99, 0.5);
+    --state-black-accent: #9ca3af;
+    --state-black-text: #f3f4f6;
+  }
+
+  body {
+    background: transparent;
+    /* Essential for electron transparency */
+    color: white;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    /* Prevent scrollbars on HUD */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    /* Improve readability */
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply backdrop-blur-[var(--glass-blur)] border border-white/10 shadow-2xl;
+    background: var(--bg-color);
+    border-color: var(--border-color);
+  }
+
+  /* State modifier classes to be applied dynamically */
+  .state-GREEN {
+    --bg-color: var(--state-green-bg);
+    --border-color: var(--state-green-border);
+  }
+
+  .state-YELLOW {
+    --bg-color: var(--state-yellow-bg);
+    --border-color: var(--state-yellow-border);
+  }
+
+  .state-ORANGE {
+    --bg-color: var(--state-orange-bg);
+    --border-color: var(--state-orange-border);
+  }
+
+  .state-RED {
+    --bg-color: var(--state-red-bg);
+    --border-color: var(--state-red-border);
+  }
+
+  .state-BLACK {
+    --bg-color: var(--state-black-bg);
+    --border-color: var(--state-black-border);
+  }
+
+  .interactive {
+    pointer-events: auto;
+  }
+
+  /* Helps debugging transparency */
+  .debug-grid {
+    background-image: radial-gradient(circle, #ffffff 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.1;
+  }
+
+  /* Draggable regions for Electron */
+  .app-drag {
+    -webkit-app-region: drag;
+  }
+
+  .app-no-drag {
+    -webkit-app-region: no-drag;
+  }
+}
